@@ -1,6 +1,7 @@
 """Gera sitemap.xml do site herbario-furb.github.io.
 
-Inclui todas as paginas .html do repositorio, exceto 404.html, paginas de
+Inclui todas as paginas .html do repositorio, exceto 404.html, o arquivo de
+verificacao do Google (google*.html), paginas de
 teste/rascunho e paginas com <meta name="robots" content="noindex">.
 <lastmod> = data do ultimo commit de cada pagina. Os links alternativos de
 idioma (hreflang) sao lidos do <head> de cada pagina.
@@ -11,7 +12,7 @@ from xml.sax.saxutils import escape
 
 BASE = "https://herbario-furb.github.io"
 ROOT = Path(__file__).resolve().parents[2]
-EXCLUIR = re.compile(r"(^|/)(404|.*(teste|test|rascunho|draft).*)\.html$", re.I)
+EXCLUIR = re.compile(r"(^|/)(404|google[0-9a-f]+|.*(teste|test|rascunho|draft).*)\.html$", re.I)
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', re.I)
 ALT = re.compile(r'<link[^>]+rel=["\']alternate["\'][^>]*>', re.I)
 
