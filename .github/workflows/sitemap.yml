@@ -1,0 +1,25 @@
+name: Atualizar sitemap
+on:
+  push:
+    branches: [main]
+    paths-ignore: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/gerar_sitemap.py
+      - name: Publicar sitemap se mudou
+        run: |
+          if ! git diff --quiet -- sitemap.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sitemap.xml
+            git commit -m "Atualiza sitemap.xml"
+            git push
+          fi
